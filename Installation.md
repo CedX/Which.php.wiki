@@ -1,5 +1,3 @@
-# Installation
-
 ## Requirements
 Before installing **Which for PHP**, you need to make sure you have [PHP](https://www.php.net)
 and [Composer](https://getcomposer.org), the PHP package manager, up and running.
