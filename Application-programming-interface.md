@@ -40,7 +40,7 @@ catch (UnderflowException $e) {
 ```
 
 ### **stream()**: iterable&lt;\SplFileInfo&gt;
-The `ResultSet->stream()` method returns a generator that yields [`SplFileInfo`](https://www.php.net/manual/en/class.splfileinfo.php) instances for each executable found in the system path.
+The `ResultSet->stream()` method returns a generator that yields an [`SplFileInfo`](https://www.php.net/manual/en/class.splfileinfo.php) instance for each executable found in the system path.
 
 ```php
 use function Which\which;
