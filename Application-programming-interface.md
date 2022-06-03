@@ -16,7 +16,7 @@ use function Which\which;
 try {
   $paths = which("foobar")->all(throwIfNotFound: true);
   echo 'The "foobar" command is available at these locations:', PHP_EOL;
-  for ($paths as $path) echo "- $path", PHP_EOL;
+  for ($paths as $path) echo "- ", $path, PHP_EOL;
 }
 catch (UnderflowException $e) {
   echo $e->getMessage();
@@ -24,21 +24,23 @@ catch (UnderflowException $e) {
 ```
 
 ### **first(bool $throwIfNotFound = false)**: string
-The `ResultSet.first()` method returns a `Promise` that resolves with the absolute path of the first instance of an executable found in the system path.
-If the executable could not be located, the promise rejects with a `NotFound` error.
+The `ResultSet->first()` method returns the absolute path of the first instance of an executable found in the system path.
+If the executable could not be located, it returns an empty string, or throws an `UnderflowException` if the `$throwIfNotFound` parameter is set to `true`.
 
 ```php
-import Which;
-using tink.CoreApi;
+use function Which\which;
 
-function main() which("foobar").first().handle(outcome -> switch outcome {
-  case Success(path): Sys.println('The "foobar" command is located at: $path');
-  case Failure(error): Sys.println(error.message);
-});
+try {
+  $paths = which("foobar")->first(throwIfNotFound: true);
+  echo 'The "foobar" command is located at: ', $path;
+}
+catch (UnderflowException $e) {
+  echo $e->getMessage();
+}
 ```
 
-### **stream()**: RealStream&lt;String&gt;
-The `ResultSet.stream()` method returns a `RealStream` that yields the absolute path of the instances of an executable found in the system path.
+### **stream()**: iterable
+The `ResultSet->stream()` method returns a `RealStream` that yields the absolute path of the instances of an executable found in the system path.
 
 ```php
 import Which;
