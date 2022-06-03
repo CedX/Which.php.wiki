@@ -16,7 +16,7 @@ use function Which\which;
 try {
   $paths = which("foobar")->all(throwIfNotFound: true);
   echo 'The "foobar" command is available at these locations:', PHP_EOL;
-  for ($paths as $path) echo "- ", $path, PHP_EOL;
+  foreach ($paths as $path) echo "- ", $path, PHP_EOL;
 }
 catch (UnderflowException $e) {
   echo $e->getMessage();
