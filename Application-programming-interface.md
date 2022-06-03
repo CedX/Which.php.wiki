@@ -6,7 +6,7 @@ This function takes the name of the command to locate, and returns a `ResultSet`
 - `first()` : get the first instance of the searched command.
 - `stream()` : get a stream of instances of the searched command.
 
-### **all(bool $throwIfNotFound = false)**: array
+### **all(bool $throwIfNotFound = false)**: string[]
 The `ResultSet->all()` method returns the absolute paths of all instances of an executable found in the system path.
 If the executable could not be located, it returns an empty array, or throws an `UnderflowException` if the `$throwIfNotFound` parameter is set to `true`.
 
@@ -39,18 +39,15 @@ catch (UnderflowException $e) {
 }
 ```
 
-### **stream()**: iterable
-The `ResultSet->stream()` method returns a `RealStream` that yields the absolute path of the instances of an executable found in the system path.
+### **stream()**: iterable&lt;\SplFileInfo&gt;
+The `ResultSet->stream()` method returns a generator that yields [`SplFileInfo`](https://www.php.net/manual/en/class.splfileinfo.php) instances for each executable found in the system path.
 
 ```php
-import Which;
-import tink.streams.Stream.Handled;
-using tink.CoreApi;
+use function Which\which;
 
-function main() which("foobar").stream().forEach(path -> {
-  Sys.println('The "foobar" command is located at: $path');
-  Handled.Resume;
-});
+foreach (which("foobar")->stream() as $file) {
+  echo 'The "foobar" command is located at: ', $file->getPathname(), PHP_EOL;
+}
 ```
 
 ## Options
