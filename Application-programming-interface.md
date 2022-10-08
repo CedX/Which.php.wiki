@@ -15,11 +15,11 @@ use function Which\which;
 
 try {
   $paths = which("foobar")->all(throwIfNotFound: true);
-  echo 'The "foobar" command is available at these locations:', PHP_EOL;
-  foreach ($paths as $path) echo "- ", $path, PHP_EOL;
+  print "The 'foobar' command is available at these locations:" . PHP_EOL;
+  foreach ($paths as $path) print "- $path" . PHP_EOL;
 }
 catch (RuntimeException $e) {
-  echo $e->getMessage();
+  print $e->getMessage();
 }
 ```
 
@@ -32,10 +32,10 @@ use function Which\which;
 
 try {
   $paths = which("foobar")->first(throwIfNotFound: true);
-  echo 'The "foobar" command is located at: ', $path;
+  print "The 'foobar' command is located at: $path";
 }
 catch (RuntimeException $e) {
-  echo $e->getMessage();
+  print $e->getMessage();
 }
 ```
 
