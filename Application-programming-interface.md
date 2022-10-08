@@ -46,7 +46,7 @@ The `ResultSet->stream()` method returns a generator that yields an [`SplFileInf
 use function Which\which;
 
 foreach (which("foobar")->stream() as $file) {
-  echo 'The "foobar" command is located at: ', $file->getPathname(), PHP_EOL;
+  print "The 'foobar' command is located at: {$file->getPathname()}" . PHP_EOL;
 }
 ```
 
