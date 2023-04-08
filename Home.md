@@ -14,6 +14,6 @@ For detailed instructions, see the [installation guide](Installation).
 - [Command line interface](Command-line-interface)
 
 ## See also
-- [API reference](https://cedx.github.io/which.php)
+- [API reference](https://docs.belin.io/which.php)
 - [Packagist package](https://packagist.org/packages/cedx/which)
 - [Code coverage](https://app.codecov.io/gh/cedx/which.php)
