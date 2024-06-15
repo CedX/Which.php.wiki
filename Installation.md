@@ -6,10 +6,10 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 php --version
-# PHP 8.1.6 (cli) (built: May 11 2022 08:56:01) (NTS Visual C++ 2019 x64)
+# PHP 8.3.8 (cli) (built: Jun  4 2024 18:52:26) (NTS Visual C++ 2019 x64)
 
 composer --version
-# Composer version 2.3.5 2022-04-13 16:43:00
+# Composer version 2.7.7 2024-06-10 22:11:12
 ```
 
 ## Installing with Composer package manager
@@ -25,5 +25,5 @@ composer require cedx/which
 Now in your [PHP](https://www.php.net) code, you can use:
 
 ```php
-use function Which\which;
+use function which\which;
 ```
