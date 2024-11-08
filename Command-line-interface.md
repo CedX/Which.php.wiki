@@ -31,6 +31,9 @@ Options:
 For example:
 
 ```shell
+which php
+# /usr/bin/php
+
 which --all php
 # /usr/bin/php
 # /usr/local/bin/php
