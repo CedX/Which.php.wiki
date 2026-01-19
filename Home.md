@@ -58,7 +58,7 @@ else print "The 'foobar' command is located at: $path";
 
 ## Options
 The behavior of the `which(string $command, array $paths = [], array $extensions = [])` function can be customized
-using the following options.
+using the following parameters.
 
 ### string[] **extensions**
 An array of strings specifying the list of executable file extensions.
