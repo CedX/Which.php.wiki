@@ -31,54 +31,29 @@ The `ResultSet` class also provides two convenient properties:
 
 ### **all**: string[]
 The `ResultSet->all` property returns the absolute paths of all instances of an executable found in the system path.
-If the executable could not be located, it returns an empty array, or throws
-a [`RuntimeException`](https://www.php.net/manual/en/class.runtimeexception.php)
-if the `$throwIfNotFound` parameter is set to `true`.
+If the executable could not be located, it returns an empty array.
 
 ```php
-use function which\which;
+use function Belin\Which\which;
 
-try {
-  $paths = which("foobar")->all(throwIfNotFound: true);
-  print 'The "foobar" command is available at these locations:' . PHP_EOL;
+$paths = which("foobar")->all;
+if (!$paths) print "The 'foobar' command cannot be found.";
+else {
+  print "The 'foobar' command is available at these locations:" . PHP_EOL;
   foreach ($paths as $path) print "- $path" . PHP_EOL;
-}
-catch (RuntimeException $e) {
-  print $e->getMessage();
 }
 ```
 
 ### **first**: string
 The `ResultSet->first` property returns the absolute path of the first instance of an executable found in the system path.
-If the executable could not be located, it returns an empty string, or throws
-a [`RuntimeException`](https://www.php.net/manual/en/class.runtimeexception.php)
-if the `$throwIfNotFound` parameter is set to `true`.
+If the executable could not be located, it returns a `null` reference.
 
 ```php
-use function which\which;
+use function Belin\Which\which;
 
-try {
-  $path = which("foobar")->first(throwIfNotFound: true);
-  print "The 'foobar' command is located at: $path";
-}
-catch (RuntimeException $e) {
-  print $e->getMessage();
-}
-```
-
-### **stream()**: \Generator&lt;int, \SplFileInfo&gt;
-The `ResultSet->stream()` method returns a generator that yields an [`SplFileInfo`](https://www.php.net/manual/en/class.splfileinfo.php) instance for each executable found in the system path.
-
-```php
-use function which\which;
-
-try {
-  print 'The "foobar" command is available at these locations:' . PHP_EOL;
-  foreach (which("foobar")->stream() as $file) print "- $file" . PHP_EOL;
-}
-catch (RuntimeException $e) {
-  print $e->getMessage();
-}
+$path = which("foobar")->first;
+if (!$path) print "The 'foobar' command cannot be found.";
+else print "The 'foobar' command is located at: $path";
 ```
 
 ## Options
