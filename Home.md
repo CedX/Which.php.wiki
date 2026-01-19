@@ -10,13 +10,24 @@ composer require cedx/which
 For detailed instructions, see the [installation guide](Installation).
 
 ## Usage
-This package provides the `which(string $command)` function, allowing to locate a command in the system path.
+This package provides the `which(string $command)` function, allowing to locate a command in the system path.  
+This function takes the name of the command to locate, and returns a `ResultSet` instance.
 
-This function takes the name of the command to locate, and returns a `ResultSet` with the three following methods:
+The `ResultSet` class implements the `IteratorAggregate` interface.  
+It is therefore possible to iterate over the results using a `foreach` loop:
 
-- `all()` : get all instances of the searched command.
-- `first()` : get the first instance of the searched command.
-- `stream()` : get a stream of instances of the searched command.
+```php
+use function Belin\Which\which;
+
+// Finds all instances of an executable and returns them one at a time.
+print "The 'foobar' command is available at these locations:" . PHP_EOL;
+foreach (which("foobar") as $file) print "- $file" . PHP_EOL;
+```
+
+The `ResultSet` class also provides two convenient properties:
+
+- `all` : get all instances of the searched command.
+- `first` : get the first instance of the searched command.
 
 ### **all(bool $throwIfNotFound = false)**: string[]
 The `ResultSet->all()` method returns the absolute paths of all instances of an executable found in the system path.
