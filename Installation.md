@@ -6,10 +6,10 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 php --version
-# PHP 8.3.8 (cli) (built: Jun  4 2024 18:52:26) (NTS Visual C++ 2019 x64)
+# PHP 8.5.2 (cli) (built: Jan 13 2026 21:54:54) (NTS Visual C++ 2022 x64)
 
 composer --version
-# Composer version 2.7.7 2024-06-10 22:11:12
+# Composer version 2.9.3 2025-12-30 13:40:17
 ```
 
 ## Installing with Composer package manager
@@ -25,5 +25,5 @@ composer require cedx/which
 Now in your [PHP](https://www.php.net) code, you can use:
 
 ```php
-use function which\which;
+use function Belin\Which\which;
 ```
